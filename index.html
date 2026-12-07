@@ -84,7 +84,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes fill{from{transform:translateY(100%)}to{transform:none}}
 .filled{animation:fill .7s ease-out}
 @media(prefers-reduced-motion:reduce){.filled{animation:none}}
-@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}.pic{order:-1}}
+@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}.pic img{max-height:200px;object-fit:cover;width:100%}}
 .view{background:#fff}.vbar{font:700 17px Assistant,sans-serif;background:#2f3b16;color:#fbf6e4;padding:12px 16px}.vp{display:block;width:100%;max-width:1100px;margin:12px auto;box-shadow:0 0 0 1px #ddd}
 .lz{border-top:2px solid var(--olive)}
 .lzh,.lzr{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);align-items:center}
@@ -142,6 +142,13 @@ button.btn{font:inherit;font-weight:700;border:0;cursor:pointer;color:var(--ink)
 .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-bottom:8px}
 .mini button,.mini a{font:inherit;text-align:start;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;display:flex;flex-direction:column}
 .mini button:hover,.mini a:hover{border-color:var(--gold)}.mini b{font-size:18px}
+.pc.cur{animation:pcin .35s ease both}@keyframes pcin{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pc.cur{animation:none}}
+.pc .say{font-size:22px}.pc .blk h3{font-size:21px}
+.pcnav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;color:var(--soft);font-weight:700}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
+#pcall{font:inherit;font-weight:700;background:none;border:2px solid var(--line);border-radius:99px;padding:4px 14px;min-height:40px;color:var(--ink);cursor:pointer;margin-inline-start:auto}
+.kitnote{display:inline-block;background:var(--olive2);border-radius:10px;padding:8px 12px;font-weight:700;font-size:16px}
 </style>
 </head>
 <body>
@@ -165,8 +172,8 @@ button.btn{font:inherit;font-weight:700;border:0;cursor:pointer;color:var(--ink)
 <script>
 {
 const S=id=>`<svg class="sym" aria-hidden="true"><use href="#${id}"/></svg>`;
-const pg=(list)=>`<div class="pages">${list.map(([n,t])=>`<a href="#p${n}" target="_blank" rel="noopener">${t} · עמ׳ ${n} ↗</a>`).join("")}</div>`;
-const pr=(f,t)=>`<a class="btn pr" href="#${f}" target="_blank" rel="noopener">${t} ↗</a>`;
+const KIT=false;const pg=(list)=>!KIT?"":`<div class="pages">${list.map(([n,t])=>`<a href="#p${n}" target="_blank" rel="noopener">${t} · עמ׳ ${n} ↗</a>`).join("")}</div>`;
+const pr=(f,t)=>!KIT&&!f.startsWith("tpl-")?`<span class="kitnote">דפי הערכה: מדפיסים מהקובץ שקיבלתם מהרכז</span>`:`<a class="btn pr" href="#${f}" target="_blank" rel="noopener">${t} ↗</a>`;
 const steps={wed:[
 {short:"הכנה",title:"יום לפני: מכינים",tag:"פעם אחת, כ־40 דקות",pic:`<img src="img/cover.jpg" alt="עגלון מעמיס פכי שמן">`,
 body:`<div class="blk"><h3><i>1</i>מדפיסים</h3><p>לחיצה אחת, וכל מה שצריך לרביעי יוצא מסודר לפי שולחנות.</p>
@@ -323,7 +330,7 @@ const go=r[3]?`data-go="${d}"`:k?`data-cr="${k}"`:"";
 return act?`<li><button type="button" class="tc" ${go}>${img?`<img src="img/${img}.jpg" alt="">`:""}<span class="tt"><span class="tm">${tm}</span><b>${t}</b><span class="op">פתח ←</span></span></button></li>`:`<li class="sm"><span class="tm">${tm}</span><span>${t}</span></li>`}).join("")}</ol>
 <details class="inr"><summary>בתוך השעה של ${d=="wed"?"חדר הבריחה":"גשר הפכים"}, דקה אחרי דקה</summary><div>${ALL[st.grade][d].map((x,i)=>x.time?`<button type="button" data-go="${d}" data-i="${i}"><span class="tm">${x.time}</span>${x.title}</button>`:"").join("")}</div></details>`};
 const U="";
-const pgx=(list,pre)=>`<div class="pages">${list.map(([n,t])=>`<a href="${U}#${pre}-${n}" target="_blank" rel="noopener">${t} · עמ׳ ${n} ↗</a>`).join("")}</div>`;
+const pgx=(list,pre)=>!KIT?"":`<div class="pages">${list.map(([n,t])=>`<a href="${U}#${pre}-${n}" target="_blank" rel="noopener">${t} · עמ׳ ${n} ↗</a>`).join("")}</div>`;
 const IL={"wed:הכנה":"cover","wed:פתיחה":"cover","wed:עגלה":"wagon","wed:מחסן":"store1","wed:סיפור":"s1-out","wed:ממצאים":"s2-rain","wed:הצגה":"s2-rain","wed:סיום":"note","wed:מהירים":"s3-roof","thu:הכנה":"tools","thu:פתיחה":"s4-note","thu:שטוח":"br-flat","thu:תכנון":"br-walls","thu:בדיקה":"br-fan","thu:שינוי":"br-fan","thu:חוצים":"s3-roof","thu:הפתעה":"tools","thu:סיום":"note"};
 const DO=(t,i)=>{if(t.includes("<br>")){const [h,...r]=t.split("<br>");return `<div class="blk"><h3><i>${i+1}</i>${h}</h3><ul>${r.map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
 const m=t.match(/^([^.:!?]{3,70}?[.:!?])\s+(.+)$/s);return m?`<div class="blk"><h3><i>${i+1}</i>${m[1].replace(/[.:]$/,"")}</h3><p>${m[2]}</p></div>`:`<div class="blk"><h3><i>${i+1}</i>${t.replace(/\.$/,"")}</h3></div>`};
@@ -381,28 +388,40 @@ if(!list.length){document.getElementById("main").innerHTML="<p>אין עדיין
 document.getElementById("h1").textContent=(d=="wed"?"המשלוח שלא הגיע":"גשר הפכים")+" · "+GN[st.grade];
 document.querySelectorAll("#days button").forEach(b=>b.classList.toggle("on",b.dataset.d==d));
 document.getElementById("jars").innerHTML=list.map((x,i)=>`<button class="jar${i==cur?" on":""}" type="button" data-i="${i}" aria-current="${i==cur?"step":"false"}">${jar(done.includes(i),K()+i)}${x.short}</button>`).join("");
-document.getElementById("main").innerHTML=`<article class="card"><div>${s.time?`<span class="time">${s.time}</span>`:""}<span class="tag">${s.tag}</span><h2>${s.title}</h2>${s.body}
+document.getElementById("main").innerHTML=`<article class="card"><div>${s.time?`<span class="time">${s.time}</span>`:""}<span class="tag">${s.tag}</span><h2>${s.title}</h2><div class="pcs" id="pcs">${s.body}</div><div class="pcnav" id="pcnav"></div><div class="after" id="after">
 ${s.sol?`<div class="ans" id="ans"><button type="button" id="reveal">הצג פתרון (רק למדריך)</button><div class="sol">${s.sol}</div></div>`:""}
 ${s.stuck?`<p class="stuck"><b>נתקעו?</b> ${s.stuck}</p>`:""}
-${s.win?`<p class="stuck" style="border-color:var(--gold)"><b style="color:var(--ink)">פתרו!</b> ${s.win}</p>`:""}</div>
+${s.win?`<p class="stuck" style="border-color:var(--gold)"><b style="color:var(--ink)">פתרו!</b> ${s.win}</p>`:""}</div></div>
 <div class="pic">${s.pic}${s.links?(s.pre?pgx(s.links,s.pre):pg(s.links)):""}${(()=>{const f=(FUN[st.grade+d+":"+s.short]||FUN[d+":"+s.short]||[]).filter(t=>st.grade=="1"||!t.includes("כיתה א׳"));return f.length?`<div class="fun"><div class="funh">${HAT}<b>רגע השיא</b></div>${f.map(t=>`<p>${t}</p>`).join("")}</div>`:""})()}</div></article>`;
 if(s.map)document.getElementById("map").innerHTML=mapSvg(false);
 const r=document.getElementById("reveal");
 if(r)r.onclick=()=>{const a=document.getElementById("ans");const o=a.classList.toggle("open");r.textContent=o?"הסתר פתרון":"הצג פתרון (רק למדריך)";if(s.map)document.getElementById("map").innerHTML=mapSvg(o);if(s.jugs)document.getElementById("drops").classList.toggle("open",o)};
-const last=cur==list.length-1;
-document.getElementById("go").textContent=cur==0?"מתחילים! ←":last?(d=="wed"?"ליום חמישי ←":"סיימנו · מההתחלה"):s.sol?"פתרו! הלאה ←":"הבא ←";
-document.getElementById("back").style.visibility=cur?"visible":"hidden";
+buildPc();const last=cur==list.length-1;
+goLbl=cur==0?"מתחילים! ←":last?(d=="wed"?"ליום חמישי ←":"סיימנו · מההתחלה"):s.sol?"פתרו! הלאה ←":"הבא ←";
+showPc();
 save();
 };
 const top=()=>scrollTo(0,0);
+let pcI=0,pcN=1,pcAll=false,goLbl="";
+function buildPc(){const box=document.getElementById("pcs");if(!box)return;const kids=[...box.children];const groups=[];
+kids.forEach(el=>{const g=groups[groups.length-1];if(!g||el.matches(".blk")&&g.some(e=>e.matches(".blk")))groups.push([el]);else g.push(el)});
+box.innerHTML="";groups.forEach((g,i)=>{const d=document.createElement("div");d.className="pc";g.forEach(e=>d.appendChild(e));box.appendChild(d)});
+pcN=groups.length;pcI=0;pcAll=false}
+function showPc(){const ps=[...document.querySelectorAll("#pcs .pc")],nav=document.getElementById("pcnav"),af=document.getElementById("after");
+ps.forEach((p,i)=>{const on=pcAll||i==pcI;p.hidden=!on;p.classList.toggle("cur",!pcAll&&i==pcI)});
+const lastPc=pcAll||pcI>=pcN-1;if(af)af.hidden=!lastPc;
+if(nav)nav.innerHTML=pcN>1?`<div class="dots">${ps.map((_,i)=>`<i class="${pcAll||i<=pcI?"on":""}"></i>`).join("")}</div><span>${pcAll?"הכול גלוי":"חלק "+(pcI+1)+" מתוך "+pcN}</span><button type="button" id="pcall">${pcAll?"אחד־אחד":"הצג הכול"}</button>`:"";
+const pa=document.getElementById("pcall");if(pa)pa.onclick=()=>{pcAll=!pcAll;showPc()};
+document.getElementById("go").textContent=lastPc?goLbl:"המשך ←";
+document.getElementById("back").style.visibility=(C()>0||(!pcAll&&pcI>0))?"visible":"hidden"}
 document.getElementById("main").addEventListener("click",e=>{const c=e.target.closest("[data-cr]");if(c){if(st.day!="cr"){st.day="cr";render()}const el=document.getElementById("cr-"+c.dataset.cr);if(el)el.scrollIntoView();return}const lzd=e.target.closest("[data-lzd]");if(lzd){st.lzd=lzd.dataset.lzd;render();return}const hg=e.target.closest("[data-hg]");if(hg){st.grade=hg.dataset.hg;render();return}const b=e.target.closest("[data-go]");if(b){st.day=b.dataset.go;if(b.dataset.i)st.cur[K()]=+b.dataset.i;render();top()}});
 document.getElementById("grades").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.grade=b.dataset.g;render();top()}});
 document.getElementById("days").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.day=b.dataset.d;render();top()}});
 document.getElementById("jars").addEventListener("click",e=>{const b=e.target.closest(".jar");if(b){st.cur[K()]=+b.dataset.i;render();top()}});
-document.getElementById("go").onclick=()=>{const d=st.day,list=ALL[st.grade][d],c=C();
+document.getElementById("go").onclick=()=>{if(pcI<pcN-1&&!pcAll){pcI++;showPc();return}const d=st.day,list=ALL[st.grade][d],c=C();
 if(c>=list.length-1){if(d=="wed"){st.day="thu"}else{st.cur[st.grade+"wed"]=0;st.cur[st.grade+"thu"]=0;st.done[st.grade+"wed"]=[];st.done[st.grade+"thu"]=[];st.day="wed"}}
 else{if(!D().includes(c))D().push(c);st.cur[K()]=c+1}render();top()};
-document.getElementById("back").onclick=()=>{if(C()>0)st.cur[K()]=C()-1;render();top()};
+document.getElementById("back").onclick=()=>{if(pcI>0&&!pcAll){pcI--;showPc();return}if(C()>0)st.cur[K()]=C()-1;render();top()};
 const SETS={"print-wed":[17,18,19,20,3,4,21,22,23,24,5,6,25,26,27,28,7,8,29,30,31,32,9,10,33],"print-thu":[34,35,36,37,38,39,40],"print-t1":[17,18,19,20,3,4],"print-t2":[21,22,23,24,5,6],"print-t3":[25,26,27,28,7,8],"print-t4":[29,30,31,32,9,10]};
 const PFX={"g2-wed":"c2","g2-t1":"c2","g2-t2":"c2","g2-t3":"c2","g2-t4":"c2","g2-thu":"b2","g3-wed":"c3","g3-t1":"c3","g3-t2":"c3","g3-t3":"c3","g3-t4":"c3","g3-thu":"b3"};
 for(const [G,k] of [[G2,"g2"],[G3,"g3"]])if(G&&G.print)for(const [n,v] of Object.entries(G.print))SETS[k+"-"+n]=v;
