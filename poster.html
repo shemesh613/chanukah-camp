@@ -13,18 +13,18 @@ body{font-family:Assistant,Arial,sans-serif;color:#fbf3dc;display:flex;flex-dire
 .bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .bar a,.bar button{font:inherit;font-weight:800;font-size:17px;background:#e2a41c;color:#241a00;border:0;border-radius:12px;padding:10px 18px;text-decoration:none;cursor:pointer;min-height:46px}
 .sheet{width:min(100%,210mm);aspect-ratio:210/297;position:relative;overflow:hidden;background:#14160c;container-type:inline-size;box-shadow:0 8px 30px rgba(0,0,0,.5)}
-.sheet img{position:absolute;inset:0;width:100%;height:50%;object-fit:cover;object-position:50% 30%;filter:brightness(.78) saturate(.9)}
+.sheet img{position:absolute;inset:0;width:100%;height:44%;object-fit:cover;object-position:50% 40%}
 .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,22,12,.55) 0%,rgba(20,22,12,0) 22%,rgba(20,22,12,0) 30%,#14160c 51%)}
-.top{position:absolute;top:4.5cqw;inset-inline:6cqw;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:3.2cqw;letter-spacing:.06em;color:#f3d48a}
-.stamp{border:.6cqw solid #c0392b;color:#ff6b5b;padding:.6cqw 2.4cqw;border-radius:1.2cqw;transform:rotate(-7deg);font:400 4.2cqw "Secular One",sans-serif;background:rgba(20,10,5,.45)}
-.txt{position:absolute;top:40%;inset-inline:7cqw;text-align:center}
-h1{font:400 13cqw/1 "Secular One",sans-serif;margin:0;color:#fff;text-shadow:0 .6cqw 2cqw rgba(0,0,0,.6)}
-.l1{font-size:4.6cqw;font-weight:700;margin:3cqw 0 0;color:#f3e7c4}
-.clues{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;margin:4.5cqw 0 0}
-.clues span{border:.35cqw solid #8f7b45;border-radius:3cqw;padding:2.2cqw 2cqw;font-size:4.3cqw;font-weight:800;color:#f3d48a}
-.q{font:400 5cqw/1.3 "Secular One",sans-serif;margin:4.5cqw 0 0;color:#e2a41c}
+.top{display:flex;margin-bottom:2cqw;justify-content:space-between;align-items:center;font-weight:800;font-size:3.2cqw;letter-spacing:.06em;color:#f3d48a}
+.stamp{position:absolute;top:-1cqw;left:0;border:.6cqw solid #c0392b;color:#ff6b5b;padding:.6cqw 2.4cqw;border-radius:1.2cqw;transform:rotate(-7deg);font:400 4.2cqw "Secular One",sans-serif;background:rgba(20,10,5,.45)}
+.txt{position:absolute;top:47%;inset-inline:7cqw;text-align:center}
+h1{font:400 12cqw/1 "Secular One",sans-serif;margin:0;color:#fff;text-shadow:0 .6cqw 2cqw rgba(0,0,0,.6)}
+.l1{font-size:4.6cqw;font-weight:700;margin:2cqw 0 0;color:#f3e7c4}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;margin:3.5cqw 0 0}
+.clues span{border:.35cqw solid #8f7b45;border-radius:3cqw;padding:1.7cqw 2cqw;font-size:4.3cqw;font-weight:800;color:#f3d48a}
+.q{font:400 5cqw/1.3 "Secular One",sans-serif;margin:3.5cqw 0 0;color:#e2a41c}
 .q b{color:#e2a41c;font-weight:400}
-.foot{position:absolute;bottom:0;inset-inline:0;background:#e2a41c;color:#241a00;text-align:center;padding:3.4cqw 4cqw}
+.foot{position:absolute;bottom:0;inset-inline:0;background:#e2a41c;color:#241a00;text-align:center;padding:2.6cqw 4cqw}
 .foot b{display:block;font:400 6.4cqw/1.1 "Secular One",sans-serif}
 .foot span{font-size:3.8cqw;font-weight:800}
 @media print{html,body{background:#14160c;padding:0;gap:0}.bar{display:none}.sheet{width:210mm;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -34,15 +34,13 @@ h1{font:400 13cqw/1 "Secular One",sans-serif;margin:0;color:#fff;text-shadow:0 .
 <div class="bar"><button type="button" onclick="print()">הדפסה</button><a href="./">חזרה לאתר המדריכים</a></div>
 <div class="sheet">
 <img src="img/s1-out.jpg" alt="עגלון טוען כדים על עגלה">
-<div class="fade"></div>
-<div class="top"><span>קייטנת חנוכה</span><span class="stamp">חסוי</span></div>
 <div class="txt">
 <h1>המסע מתחיל.</h1>
 <p class="l1">עגלה יוצאת לדרך לחנוכה. מי יעזור לה להגיע?</p>
 <div class="clues"><span>סביבון ששומר סוד</span><span>גשר מדף נייר אחד</span><span>שיא שעוד לא נשבר</span><span>אור בסוף הדרך</span></div>
 <p class="q">ועוד הפתעות שאסור לגלות…</p>
 </div>
-<div class="foot"><b>רביעי וחמישי · כיתות א׳–ג׳</b><span>מגיעים ב־08:00 · עיניים פקוחות, ידיים זריזות</span></div>
+<div class="foot"><b>קייטנת חנוכה · רביעי וחמישי</b><span>כיתות א׳–ג׳ · מגיעים ב־08:00</span></div>
 </div>
 </body>
 </html>
