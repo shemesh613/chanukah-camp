@@ -149,6 +149,17 @@ button.btn{font:inherit;font-weight:700;border:0;cursor:pointer;color:var(--ink)
 .dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
 #pcall{font:inherit;font-weight:700;background:none;border:2px solid var(--line);border-radius:99px;padding:4px 14px;min-height:40px;color:var(--ink);cursor:pointer;margin-inline-start:auto}
 .kitnote{display:inline-block;background:var(--olive2);border-radius:10px;padding:8px 12px;font-weight:700;font-size:16px}
+.fd{margin-top:10px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg)}
+.fd>summary{cursor:pointer;font:400 19px "Secular One",sans-serif;padding:11px 0;list-style:none;display:flex;align-items:center;gap:8px}
+.fd>summary::-webkit-details-marker{display:none}
+.fd>summary::after{content:"+";margin-inline-start:auto;font-size:24px;color:#8a5a00}
+.fd[open]>summary::after{content:"–"}
+.fd[open]{padding-bottom:12px}
+.blk .fd{border-width:1px;padding:0 10px}.blk .fd>summary{font:700 16px Assistant,sans-serif;color:#8a5a00}
+.fd>summary i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--olive);color:#fbf6e4;font-style:normal;font-size:15px}
+.backl{font:inherit;font-weight:800;background:var(--olive2);color:var(--ink);border:0;border-radius:99px;padding:8px 18px;min-height:44px;cursor:pointer;margin-bottom:6px}
+.mini button{min-height:72px}
+@media(max-width:600px){.top h1{font-size:24px}.days{gap:6px;margin-top:8px}.days button{padding:4px 12px;min-height:40px;font-size:15px}.gl{display:none}.top{padding-top:10px}}
 </style>
 </head>
 <body>
@@ -291,8 +302,8 @@ const cell=(t,d,x)=>{const k=CRK[d+t.slice(0,5)];return k?`<button type="button"
 const CR=window.CRAFTS||[];
 const TPLN={dreidel:"סביבון הכספת + פתקים",menorah:"נרות, להבות ובסיס (3 דפים)",card:"כרטיס: חוץ, פנים ודשי לילה"};
 const crHtml=()=>`<div class="ph"><h2>יצירות</h2><p>לכל יצירה: מה להגיד, שלב אחרי שלב, ציוד, וכפתור הדפסה.</p></div>
-<div class="mini">${CR.map(c=>`<button type="button" data-cr="${c.key}"><span class="tm">${c.day=="wed"?"רביעי":"חמישי"} ${c.time.slice(0,5)}</span><b>${c.title}</b></button>`).join("")}</div>
-${CR.map(c=>`<section class="crs" id="cr-${c.key}"><div class="crh"><span class="time">${c.day=="wed"?"רביעי":"חמישי"} · <bdi dir="ltr">${c.time}</bdi></span><h2>${c.title}</h2></div>
+${st.crSel==null?`<div class="mini">${CR.map(c=>`<button type="button" data-cr="${c.key}"><span class="tm">${c.day=="wed"?"רביעי":"חמישי"} ${c.time.slice(0,5)}</span><b>${c.title}</b></button>`).join("")}</div>`:`<button type="button" class="backl" data-cr="-1">→ כל היצירות</button>`}
+${CR.map(c=>c.key!==st.crSel?"":`<section class="crs" id="cr-${c.key}"><div class="crh"><span class="time">${c.day=="wed"?"רביעי":"חמישי"} · <bdi dir="ltr">${c.time}</bdi></span><h2>${c.title}</h2></div>
 <div class="card"><div>
 ${(c.say||[]).map(t=>`<div class="say">${t}</div>`).join("")}
 <div class="blk"><h3><i>1</i>שלב אחרי שלב</h3>${(c.steps||[]).map(s=>`<div class="stp"><span class="t">${s.t}</span><p>${s.text}</p></div>`).join("")}</div>
@@ -305,8 +316,8 @@ ${c.peak?`<div class="fun"><div class="funh">${HAT}<b>רגע השיא</b></div><
 ${(c.tips||[]).length?`<div class="blk"><h3><i>!</i>טיפים</h3><ul>${c.tips.map(t=>`<li>${t}</li>`).join("")}</ul></div>`:""}
 </div></div></section>`).join("")}`;
 const upHtml=()=>{const U=window.UP||[];const code="code"+st.grade;return `<div class="ph"><h2>תוספות</h2><p>10 רעיונות שמוסיפים כיף. ליד כל אחד כתוב מי מפעיל: מדריך או רכז.</p></div>
-<div class="mini">${U.map((u,i)=>`<a href="#up-${i}" onclick="document.getElementById('up-${i}').scrollIntoView();return false"><span class="tm">${u.who}</span><b>${i+1}. ${u.n}</b></a>`).join("")}</div>
-${U.map((u,i)=>`<section class="crs" id="up-${i}"><div class="crh"><span class="time">${u.who} · ${u.when}</span><h2>${i+1}. ${u.n}</h2></div>
+${st.upSel==null?`<div class="mini">${U.map((u,i)=>`<button type="button" data-up="${i}"><span class="tm">${u.who}</span><b>${i+1}. ${u.n}</b></button>`).join("")}</div>`:`<button type="button" class="backl" data-up="-1">→ כל התוספות</button>`}
+${U.map((u,i)=>i!==st.upSel?"":`<section class="crs" id="up-${i}"><div class="crh"><span class="time">${u.who} · ${u.when}</span><h2>${i+1}. ${u.n}</h2></div>
 <div class="card"><div><div class="say">${u.say}</div><div class="blk"><h3><i>1</i>מה עושים</h3>${u.do.map((t,k)=>`<div class="stp"><span class="t">${k+1}</span><p>${t}</p></div>`).join("")}</div></div>
 <div>${u.tpl?`<div class="pages">${pr("tpl-"+(u.tpl=="code"?code:u.tpl),"הדפסה: "+u.tn)}</div>`:""}<div class="blk"><h3><i>✓</i>עלות</h3><p>${u.cost}</p></div>${u.opt?`<div class="blk"><h3><i>!</i>שימו לב</h3><p>${u.opt}</p></div>`:""}</div></div></section>`).join("")}`};
 const homeHtml=()=>`<div class="hero"><img src="img/cover.jpg" alt=""><div><h2>קייטנת חנוכה</h2><p>כל מה שהמדריך צריך, במקום אחד. רביעי וחמישי · כיתות א׳–ג׳</p></div></div>
@@ -383,7 +394,7 @@ const HAT=`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><p
 const render=()=>{
 document.querySelectorAll("#days button").forEach(b=>b.classList.toggle("on",b.dataset.d==st.day));document.querySelectorAll("#grades button").forEach(b=>b.classList.toggle("on",b.dataset.g==st.grade));
 document.body.classList.toggle("home",st.day=="home");const isL=st.day=="lz"||st.day=="cr"||st.day=="up"||st.day=="home";document.getElementById("jars").style.display=isL?"none":"";document.querySelector(".next").style.display=isL?"none":"";
-if(isL){document.getElementById("h1").textContent=st.day=="home"?"מדריך למדריך":"חנוכה בקייטנה · "+GN[st.grade];document.getElementById("main").innerHTML=st.day=="home"?homeHtml():st.day=="cr"?crHtml():st.day=="up"?upHtml():lzHtml();save();return}
+if(isL){document.getElementById("h1").textContent=st.day=="home"?"מדריך למדריך":"חנוכה בקייטנה · "+GN[st.grade];document.getElementById("main").innerHTML=st.day=="home"?homeHtml():st.day=="cr"?crHtml():st.day=="up"?upHtml():lzHtml();if(st.day=="cr"||st.day=="up")fold(document.getElementById("main"));save();return}
 const d=st.day,list=ALL[st.grade][d],cur=Math.min(C(),list.length-1),s=list[cur],done=D();
 if(!list.length){document.getElementById("main").innerHTML="<p>אין עדיין תוכן לכיתה הזו.</p>";return}
 document.getElementById("h1").textContent=(d=="wed"?"המשלוח שלא הגיע":"גשר הפכים")+" · "+GN[st.grade];
@@ -404,10 +415,12 @@ save();
 };
 const top=()=>scrollTo(0,0);
 let pcI=0,pcN=1,pcAll=false,goLbl="";
+function fold(root,lbl){root.querySelectorAll(".blk").forEach(b=>{const h=b.querySelector("h3");const rest=[...b.children].filter(e=>e!==h);if(!h||!rest.length||b.closest("details"))return;
+const d=document.createElement("details");d.className="fd";const sm=document.createElement("summary");if(lbl){sm.textContent=lbl;b.appendChild(d);d.appendChild(sm);rest.forEach(e=>d.appendChild(e))}else{sm.innerHTML=h.innerHTML;d.appendChild(sm);rest.forEach(e=>d.appendChild(e));b.replaceWith(d)}})}
 function buildPc(){const box=document.getElementById("pcs");if(!box)return;const kids=[...box.children];const groups=[];
 kids.forEach(el=>{const g=groups[groups.length-1];if(!g||el.matches(".blk")&&g.some(e=>e.matches(".blk")))groups.push([el]);else g.push(el)});
 box.innerHTML="";groups.forEach((g,i)=>{const d=document.createElement("div");d.className="pc";g.forEach(e=>d.appendChild(e));box.appendChild(d)});
-pcN=groups.length;pcI=0;pcAll=false}
+pcN=groups.length;pcI=0;pcAll=false;fold(box,"איך עושים?");box.querySelectorAll(".why").forEach(w=>{if(!w.closest("details")){const d=document.createElement("details");d.className="fd";d.innerHTML="<summary>הערה</summary>";w.replaceWith(d);d.appendChild(w)}})}
 function showPc(){const ps=[...document.querySelectorAll("#pcs .pc")],nav=document.getElementById("pcnav"),af=document.getElementById("after");
 ps.forEach((p,i)=>{const on=pcAll||i==pcI;p.hidden=!on;p.classList.toggle("cur",!pcAll&&i==pcI)});
 const lastPc=pcAll||pcI>=pcN-1;if(af)af.hidden=!lastPc;
@@ -415,9 +428,9 @@ if(nav)nav.innerHTML=pcN>1?`<div class="dots">${ps.map((_,i)=>`<i class="${pcAll
 const pa=document.getElementById("pcall");if(pa)pa.onclick=()=>{pcAll=!pcAll;showPc()};
 document.getElementById("go").textContent=lastPc?goLbl:"המשך ←";
 document.getElementById("back").style.visibility=(C()>0||(!pcAll&&pcI>0))?"visible":"hidden"}
-document.getElementById("main").addEventListener("click",e=>{const c=e.target.closest("[data-cr]");if(c){if(st.day!="cr"){st.day="cr";render()}const el=document.getElementById("cr-"+c.dataset.cr);if(el)el.scrollIntoView();return}const lzd=e.target.closest("[data-lzd]");if(lzd){st.lzd=lzd.dataset.lzd;render();return}const hg=e.target.closest("[data-hg]");if(hg){st.grade=hg.dataset.hg;render();return}const b=e.target.closest("[data-go]");if(b){st.day=b.dataset.go;if(b.dataset.i)st.cur[K()]=+b.dataset.i;render();top()}});
+document.getElementById("main").addEventListener("click",e=>{const u=e.target.closest("[data-up]");if(u){st.upSel=u.dataset.up=="-1"?null:+u.dataset.up;render();top();return}const c=e.target.closest("[data-cr]");if(c){st.day="cr";st.crSel=c.dataset.cr=="-1"?null:c.dataset.cr;render();top();return}const lzd=e.target.closest("[data-lzd]");if(lzd){st.lzd=lzd.dataset.lzd;render();return}const hg=e.target.closest("[data-hg]");if(hg){st.grade=hg.dataset.hg;render();return}const b=e.target.closest("[data-go]");if(b){st.day=b.dataset.go;if(b.dataset.i)st.cur[K()]=+b.dataset.i;render();top()}});
 document.getElementById("grades").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.grade=b.dataset.g;render();top()}});
-document.getElementById("days").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.day=b.dataset.d;render();top()}});
+document.getElementById("days").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.day=b.dataset.d;st.upSel=null;st.crSel=null;render();top()}});
 document.getElementById("jars").addEventListener("click",e=>{const b=e.target.closest(".jar");if(b){st.cur[K()]=+b.dataset.i;render();top()}});
 document.getElementById("go").onclick=()=>{if(pcI<pcN-1&&!pcAll){pcI++;showPc();return}const d=st.day,list=ALL[st.grade][d],c=C();
 if(c>=list.length-1){if(d=="wed"){st.day="thu"}else{st.cur[st.grade+"wed"]=0;st.cur[st.grade+"thu"]=0;st.done[st.grade+"wed"]=[];st.done[st.grade+"thu"]=[];st.day="wed"}}

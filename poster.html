@@ -8,26 +8,23 @@
 <style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
-html,body{margin:0;background:#1c1f12}
-body{font-family:Assistant,Arial,sans-serif;color:#fbf3dc;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+html,body{margin:0;background:#e9f1fb}
+body{font-family:Assistant,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.bar a,.bar button{font:inherit;font-weight:800;font-size:17px;background:#e2a41c;color:#241a00;border:0;border-radius:12px;padding:10px 18px;text-decoration:none;cursor:pointer;min-height:46px}
-.sheet{width:min(100%,210mm);aspect-ratio:210/297;position:relative;overflow:hidden;background:#14160c;container-type:inline-size;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.bar a,.bar button{font:inherit;font-weight:800;font-size:17px;background:#1f5fae;color:#fff;border:0;border-radius:12px;padding:10px 18px;text-decoration:none;cursor:pointer;min-height:46px}
+.sheet{width:min(100%,210mm);aspect-ratio:210/297;position:relative;overflow:hidden;background:#fffaf0;container-type:inline-size;box-shadow:0 8px 30px rgba(31,95,174,.25)}
 .sheet img{position:absolute;inset:0;width:100%;height:44%;object-fit:cover;object-position:50% 40%}
-.fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,22,12,.55) 0%,rgba(20,22,12,0) 22%,rgba(20,22,12,0) 30%,#14160c 51%)}
-.top{display:flex;margin-bottom:2cqw;justify-content:space-between;align-items:center;font-weight:800;font-size:3.2cqw;letter-spacing:.06em;color:#f3d48a}
-.stamp{position:absolute;top:-1cqw;left:0;border:.6cqw solid #c0392b;color:#ff6b5b;padding:.6cqw 2.4cqw;border-radius:1.2cqw;transform:rotate(-7deg);font:400 4.2cqw "Secular One",sans-serif;background:rgba(20,10,5,.45)}
-.txt{position:absolute;top:47%;inset-inline:7cqw;text-align:center}
-h1{font:400 12cqw/1 "Secular One",sans-serif;margin:0;color:#fff;text-shadow:0 .6cqw 2cqw rgba(0,0,0,.6)}
-.l1{font-size:4.6cqw;font-weight:700;margin:2cqw 0 0;color:#f3e7c4}
+.txt{position:absolute;top:45.5%;inset-inline:7cqw;text-align:center}
+h1{font:400 12.5cqw/1 "Secular One",sans-serif;margin:0;color:#1f5fae}
+.l1{font-size:4.3cqw;font-weight:800;margin:2cqw 0 0;color:#3b3320}
 .clues{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;margin:3.5cqw 0 0}
-.clues span{border:.35cqw solid #8f7b45;border-radius:3cqw;padding:1.7cqw 2cqw;font-size:4.3cqw;font-weight:800;color:#f3d48a}
-.q{font:400 5cqw/1.3 "Secular One",sans-serif;margin:3.5cqw 0 0;color:#e2a41c}
-.q b{color:#e2a41c;font-weight:400}
-.foot{position:absolute;bottom:0;inset-inline:0;background:#e2a41c;color:#241a00;text-align:center;padding:2.6cqw 4cqw}
+.clues span{border-radius:3cqw;padding:1.7cqw 2cqw;font-size:4.4cqw;font-weight:800;color:#1d2a44}
+.clues span:nth-child(1){background:#ffe08a}.clues span:nth-child(2){background:#cfe3ff}.clues span:nth-child(3){background:#ffd2c2}.clues span:nth-child(4){background:#d6f0c8}
+.q{font:400 5.2cqw/1.3 "Secular One",sans-serif;margin:3.5cqw 0 0;color:#c8861a}
+.foot{position:absolute;bottom:0;inset-inline:0;background:#1f5fae;color:#fff;text-align:center;padding:2.8cqw 4cqw}
 .foot b{display:block;font:400 6.4cqw/1.1 "Secular One",sans-serif}
-.foot span{font-size:3.8cqw;font-weight:800}
-@media print{html,body{background:#14160c;padding:0;gap:0}.bar{display:none}.sheet{width:210mm;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.foot span{font-size:3.9cqw;font-weight:800;color:#ffe08a}
+@media print{html,body{background:#fff;padding:0;gap:0}.bar{display:none}.sheet{width:210mm;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
