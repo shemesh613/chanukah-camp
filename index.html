@@ -172,7 +172,7 @@ button.btn{font:inherit;font-weight:700;border:0;cursor:pointer;color:var(--ink)
 <script>
 {
 const S=id=>`<svg class="sym" aria-hidden="true"><use href="#${id}"/></svg>`;
-const KIT=false;const pg=(list)=>!KIT?"":`<div class="pages">${list.map(([n,t])=>`<a href="#p${n}" target="_blank" rel="noopener">${t} · עמ׳ ${n} ↗</a>`).join("")}</div>`;
+const KIT=true;const pg=(list)=>!KIT?"":`<div class="pages">${list.map(([n,t])=>`<a href="#p${n}" target="_blank" rel="noopener">${t} · עמ׳ ${n} ↗</a>`).join("")}</div>`;
 const pr=(f,t)=>!KIT&&!f.startsWith("tpl-")?`<span class="kitnote">דפי הערכה: מדפיסים מהקובץ שקיבלתם מהרכז</span>`:`<a class="btn pr" href="#${f}" target="_blank" rel="noopener">${t} ↗</a>`;
 const steps={wed:[
 {short:"הכנה",title:"יום לפני: מכינים",tag:"פעם אחת, כ־40 דקות",pic:`<img src="img/cover.jpg" alt="עגלון מעמיס פכי שמן">`,
